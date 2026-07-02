@@ -1,0 +1,29 @@
+# Dependencies (reinstalled inside the image)
+**/node_modules
+
+# Builds
+**/dist
+**/build
+**/*.tsbuildinfo
+
+# Data / runtime artifacts
+backend/data
+backend/uploads
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/logs
+
+# Environment
+**/.env
+**/.env.*
+!**/.env.example
+
+# Tooling / misc
+.git
+.gitignore
+**/.vscode
+**/.idea
+**/coverage
+*.log
+README.md
