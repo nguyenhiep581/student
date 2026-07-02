@@ -233,11 +233,30 @@ Full interactive docs: **`/api/docs`** (Swagger UI).
 ## 🧪 Testing
 
 ```bash
-pnpm test          # backend (vitest + supertest)
-pnpm --filter frontend typecheck   # frontend type checking
+pnpm test                            # backend (vitest + supertest): 74 tests
+pnpm --filter frontend test          # frontend (vitest + RTL): 42 tests
+pnpm --filter frontend typecheck     # frontend type checking
 ```
 
-The backend test suite covers auth flows, students CRUD (incl. duplicate/conflict handling), and the grade/GPA computation.
+### Backend coverage (74 tests, 8 files)
+- **auth** — register, login, logout, refresh, duplicate rejection, payload validation, RBAC.
+- **departments** — CRUD, duplicate-name rejection, soft delete, 404, admin-only writes.
+- **teachers** — CRUD, duplicate code/email rejection, bad-FK, search, soft delete, RBAC.
+- **students** — CRUD, duplicate code/email, invalid payload, list+pagination, search, soft delete + restore, CSV export.
+- **courses** — CRUD, duplicate code, assign/unassign teacher, enrolled-students list, soft delete, RBAC.
+- **enrollments** — enroll, duplicate-term rejection, drop, transfer (incl. conflict), status update, soft delete.
+- **grades (integration)** — auto-computed average/letter, duplicate rejection, update recompute, **student GPA recompute** on create + delete, RBAC.
+- **grades (unit)** — weighted average, letter thresholds, credit-weighted GPA, empty edge case.
+
+### Frontend coverage (42 tests, 8 files)
+- **lib/utils** — `formatDate`, `formatDateTime`, `toQuery`, `cn` (incl. tailwind-merge conflict resolution).
+- **lib/grades** — shared grade/GPA computation contract.
+- **useDebounce** — initial value, delayed update, timer reset on rapid changes.
+- **StatusBadge** — per-status variant mapping.
+- **ConfirmDialog** — title/description render, confirm + cancel callbacks, async confirm.
+- **Breadcrumb** — path-segment labels, intermediate links, ID segments.
+- **DataTable** — row render, empty state, loading skeletons, search, sort toggle, pagination, row/all selection, toolbar.
+- **LoginPage** — heading + demo credentials, pre-filled values, `authApi.login` called on submit, validation errors.
 
 ---
 
